@@ -70,6 +70,15 @@ Until this is done the "Connect Jira" button is disabled and points to the CLI.
 
 Cookieless Cloudflare Web Analytics (ADR 0003): Cloudflare dashboard → **Web Analytics** → **Add a site** → pick **flowsnag.app** → Done. Automatic setup injects the beacon; the CSP in `public/_headers` already allows it. Numbers appear under Web Analytics after a few minutes.
 
+## Feedback form (once, by the site owner)
+
+Until this is done the Feedback dialog shows a mailto link to info@flowsnag.app (ADR 0004).
+
+1. Cloudflare dashboard → **Compute → Email Service → Email Sending** → **Onboard Domain** → flowsnag.app (adds the `cf-bounce` DNS records).
+2. Make sure the address that should receive feedback is a **verified destination address** (Email Routing → Destination addresses).
+3. Worker *flowsnag* → Settings → Variables and Secrets → add **secret** `FEEDBACK_TO` = that address.
+4. Ask Claude to add the `send_email` binding to `wrangler.jsonc` (`{ "name": "EMAIL", "allowed_sender_addresses": ["feedback@flowsnag.app"] }`) and deploy.
+
 ## License
 
 MIT

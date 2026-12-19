@@ -1,8 +1,10 @@
 /**
- * The only server code in FlowSnag (ADR 0002). It answers two routes and nothing else:
+ * The only server code in FlowSnag (ADR 0002, 0004). It answers these routes and nothing else:
  *
  *   GET  /api/jira/config  → { clientId }  (public OAuth client id, or null when Jira is not set up)
  *   POST /api/jira/token   → exchanges an OAuth authorization code for an access token
+ *   GET  /api/feedback     → { enabled }
+ *   POST /api/feedback     → mails a visitor's note to the owner (worker/feedback.ts)
  *
  * Atlassian's OAuth 2.0 (3LO) needs a client secret for that exchange and has no PKCE, so the
  * browser cannot do it alone. This Worker adds the secret, forwards the exchange to Atlassian and
@@ -10,7 +12,9 @@
  * then talks to api.atlassian.com directly. Every other path is served from the static assets.
  */
 
-export interface Env {
+import { feedback, type FeedbackEnv } from './feedback';
+
+export interface Env extends FeedbackEnv {
   ASSETS: { fetch(request: Request): Promise<Response> };
   JIRA_CLIENT_ID?: string;
   JIRA_CLIENT_SECRET?: string;
@@ -66,6 +70,7 @@ export async function handle(request: Request, env: Env, fetcher: typeof fetch =
     if (request.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
     return token(request, env, fetcher);
   }
+  if (url.pathname === '/api/feedback') return feedback(request, env);
   if (url.pathname.startsWith('/api/')) return json({ error: 'not_found' }, 404);
   return env.ASSETS.fetch(request);
 }

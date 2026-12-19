@@ -716,3 +716,53 @@ code {
   stroke-width: 1.5;
   pointer-events: none;
 }
+
+/* Feedback dialog */
+.footer-link {
+  font-size: inherit;
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+dialog.feedback {
+  position: relative;
+  width: min(460px, calc(100vw - 32px));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  padding: 1.2rem 1.4rem;
+}
+
+dialog.feedback::backdrop {
+  background: rgb(0 0 0 / 0.35);
+}
+
+dialog.feedback h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.2rem;
+}
+
+dialog.feedback form,
+dialog.feedback label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+dialog.feedback form {
+  gap: 0.8rem;
+}
+
+dialog.feedback .hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+}
+
+.feedback-close {
+  position: absolute;
+  top: 0.8rem;
+  right: 1rem;
+}

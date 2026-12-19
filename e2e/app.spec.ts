@@ -198,3 +198,26 @@ test('legal pages are linked from the footer and complete', async ({ page }) => 
   expect(await page.content()).not.toContain('{{');
   expect(outside).toEqual([]);
 });
+
+test('feedback form sends a note, or offers email when not set up', async ({ page }) => {
+  let posted: Record<string, string> | null = null;
+  await page.route('**/api/feedback', async (route) => {
+    if (route.request().method() === 'GET') return route.fulfill({ json: { enabled: true } });
+    posted = route.request().postDataJSON();
+    return route.fulfill({ json: { ok: true } });
+  });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Feedback' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Feedback' });
+  await dialog.getByLabel('Your note').fill('Please add zoom');
+  await dialog.getByLabel(/Email for a reply/).fill('me@example.com');
+  await dialog.getByRole('button', { name: 'Send' }).click();
+  await expect(dialog.getByRole('status')).toHaveText('Thank you! Your note is on its way.');
+  expect(posted).toEqual({ message: 'Please add zoom', email: 'me@example.com', website: '', context: 'start' });
+
+  await page.unroute('**/api/feedback');
+  await page.route('**/api/feedback', (route) => route.fulfill({ json: { enabled: false } }));
+  await page.reload();
+  await page.getByRole('button', { name: 'Feedback' }).click();
+  await expect(page.getByRole('dialog', { name: 'Feedback' }).getByRole('link', { name: 'info@flowsnag.app' })).toBeVisible();
+});
