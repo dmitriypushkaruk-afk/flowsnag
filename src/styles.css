@@ -766,3 +766,66 @@ dialog.feedback .hp {
   top: 0.8rem;
   right: 1rem;
 }
+
+/* Example gallery */
+.gallery {
+  margin-bottom: 1.5rem;
+}
+
+.gallery h2 {
+  font-size: 1.1rem;
+  margin: 0 0 0.6rem;
+}
+
+.gallery-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+button.example {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  text-align: left;
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+button.example strong {
+  font-size: 1.05rem;
+}
+
+button.example .blurb {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: var(--heat-cold);
+  color: var(--accent);
+}
+
+.tag-real {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+/* Banner over an example's analysis */
+.sample-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  font-size: 0.9rem;
+  margin: 0.4rem 0 0.8rem;
+  color: var(--muted);
+}
