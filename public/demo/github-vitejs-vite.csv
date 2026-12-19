@@ -1,0 +1,259 @@
+case_id,activity,timestamp,label
+#24514,Opened,2026-12-18T17:28:47.000Z,bot: likely
+#24514,Closed without merge,2026-12-18T17:29:16.000Z,bot: likely
+#24502,Opened,2026-12-18T03:26:19.000Z,p1-chore
+#24502,Approved,2026-12-18T03:34:29.000Z,p1-chore
+#24502,Merged,2026-12-18T03:34:37.000Z,p1-chore
+#24496,Opened,2026-12-17T09:22:13.000Z,feat: css
+#24496,Merged,2026-12-17T09:31:24.000Z,feat: css
+#24493,Opened,2026-12-17T04:26:48.000Z,p1-chore
+#24493,Merged,2026-12-17T04:54:37.000Z,p1-chore
+#24490,Opened,2026-12-17T02:45:27.000Z,dependencies
+#24490,Approved,2026-12-17T02:55:52.000Z,dependencies
+#24490,Merged,2026-12-17T02:56:44.000Z,dependencies
+#24489,Opened,2026-12-17T02:42:00.000Z,p1-chore
+#24489,Approved,2026-12-17T02:46:22.000Z,p1-chore
+#24489,Merged,2026-12-17T02:50:59.000Z,p1-chore
+#24488,Opened,2026-12-17T02:38:19.000Z,p1-chore
+#24488,Merged,2026-12-17T02:41:55.000Z,p1-chore
+#24487,Opened,2026-12-17T02:31:37.000Z,p1-chore
+#24487,Merged,2026-12-17T02:36:56.000Z,p1-chore
+#24486,Opened,2026-12-17T02:25:01.000Z,dependencies
+#24486,Approved,2026-12-17T02:31:17.000Z,dependencies
+#24486,Closed without merge,2026-12-17T02:50:51.000Z,dependencies
+#24485,Opened,2026-12-16T21:08:53.000Z,bot: likely
+#24485,Closed without merge,2026-12-16T21:09:12.000Z,bot: likely
+#24484,Opened,2026-12-16T21:06:40.000Z,bot: likely
+#24484,Closed without merge,2026-12-16T21:07:02.000Z,bot: likely
+#24483,Opened,2026-12-16T19:45:02.000Z,bot: likely
+#24483,Closed without merge,2026-12-16T19:45:39.000Z,bot: likely
+#24482,Opened,2026-12-16T19:08:37.000Z,bot: likely
+#24482,Closed without merge,2026-12-16T19:09:03.000Z,bot: likely
+#24481,Opened as draft,2026-12-16T18:46:56.000Z,p2-edge-case
+#24481,Ready for review,2026-12-16T18:52:24.000Z,p2-edge-case
+#24481,Approved,2026-12-17T02:43:17.000Z,p2-edge-case
+#24481,Review requested,2026-12-17T02:49:30.000Z,p2-edge-case
+#24481,Approved,2026-12-17T02:54:50.000Z,p2-edge-case
+#24481,Merged,2026-12-17T02:54:57.000Z,p2-edge-case
+#24478,Opened,2026-12-16T12:19:33.000Z,feat: html
+#24478,Approved,2026-12-17T03:46:14.000Z,feat: html
+#24478,Merged,2026-12-17T03:49:37.000Z,feat: html
+#24478,Closed without merge,2026-12-17T03:49:38.000Z,feat: html
+#24460,Opened,2026-12-16T05:33:42.000Z,p1-chore
+#24460,Merged,2026-12-16T05:45:55.000Z,p1-chore
+#24459,Opened,2026-12-16T04:14:53.000Z,rollup plugin compat
+#24459,Merged,2026-12-16T04:58:16.000Z,rollup plugin compat
+#24458,Opened,2026-12-16T00:54:47.000Z,bot: likely
+#24458,Closed without merge,2026-12-16T00:55:08.000Z,bot: likely
+#24457,Opened,2026-12-15T17:57:38.000Z,bot: likely
+#24457,Closed without merge,2026-12-15T17:58:06.000Z,bot: likely
+#24453,Opened,2026-12-15T11:20:59.000Z,(none)
+#24453,Merged,2026-12-15T11:23:30.000Z,(none)
+#24453,Closed without merge,2026-12-15T11:23:31.000Z,(none)
+#24451,Opened,2026-12-15T07:09:01.000Z,p2-nice-to-have
+#24451,Approved,2026-12-15T07:42:53.000Z,p2-nice-to-have
+#24451,Merged,2026-12-15T07:43:16.000Z,p2-nice-to-have
+#24449,Opened,2026-12-14T22:01:50.000Z,bot: likely
+#24449,Closed without merge,2026-12-14T22:02:10.000Z,bot: likely
+#24448,Opened,2026-12-14T22:01:43.000Z,bot: likely
+#24448,Closed without merge,2026-12-14T22:02:12.000Z,bot: likely
+#24447,Opened,2026-12-14T18:24:50.000Z,bot: likely
+#24447,Closed without merge,2026-12-14T18:25:11.000Z,bot: likely
+#24444,Opened,2026-12-14T13:10:28.000Z,p3-minor-bug
+#24444,Approved,2026-12-15T03:39:44.000Z,p3-minor-bug
+#24444,Merged,2026-12-15T03:39:57.000Z,p3-minor-bug
+#24442,Opened,2026-12-14T12:53:32.000Z,p1-chore
+#24442,Approved,2026-12-15T03:52:05.000Z,p1-chore
+#24442,Merged,2026-12-15T03:52:19.000Z,p1-chore
+#24441,Opened,2026-12-14T12:47:40.000Z,feat: sourcemap
+#24441,Approved,2026-12-15T03:43:55.000Z,feat: sourcemap
+#24441,Merged,2026-12-15T03:44:11.000Z,feat: sourcemap
+#24439,Opened,2026-12-14T09:39:44.000Z,p1-chore
+#24439,Merged,2026-12-14T09:45:53.000Z,p1-chore
+#24437,Opened,2026-12-14T09:17:54.000Z,(none)
+#24437,Merged,2026-12-14T09:20:30.000Z,(none)
+#24436,Opened,2026-12-14T09:15:24.000Z,(none)
+#24436,Merged,2026-12-14T09:16:46.000Z,(none)
+#24436,Closed without merge,2026-12-14T09:16:47.000Z,(none)
+#24435,Opened,2026-12-14T07:52:34.000Z,feat: css
+#24435,Merged,2026-12-14T07:56:15.000Z,feat: css
+#24434,Opened,2026-12-14T07:22:40.000Z,p2-edge-case
+#24434,Approved,2026-12-14T09:09:58.000Z,p2-edge-case
+#24434,Merged,2026-12-14T09:10:15.000Z,p2-edge-case
+#24433,Opened,2026-12-14T05:40:26.000Z,p1-chore
+#24433,Approved,2026-12-14T05:47:21.000Z,p1-chore
+#24433,Merged,2026-12-14T05:47:54.000Z,p1-chore
+#24433,Closed without merge,2026-12-14T05:47:55.000Z,p1-chore
+#24432,Opened,2026-12-14T03:55:29.000Z,dependencies
+#24432,Approved,2026-12-15T08:10:22.000Z,dependencies
+#24432,Merged,2026-12-15T08:10:31.000Z,dependencies
+#24432,Closed without merge,2026-12-15T08:10:32.000Z,dependencies
+#24431,Opened,2026-12-14T03:55:00.000Z,dependencies
+#24431,Approved,2026-12-14T08:04:04.000Z,dependencies
+#24431,Merged,2026-12-14T08:08:55.000Z,dependencies
+#24429,Opened,2026-12-13T20:29:42.000Z,(none)
+#24429,Closed without merge,2026-12-15T03:51:53.000Z,(none)
+#24427,Opened,2026-12-13T17:08:57.000Z,bot: likely
+#24427,Review requested,2026-12-13T17:08:58.000Z,bot: likely
+#24427,Closed without merge,2026-12-13T17:09:21.000Z,bot: likely
+#24423,Opened,2026-12-13T11:39:59.000Z,bot: likely
+#24423,Review requested,2026-12-13T11:39:59.000Z,bot: likely
+#24423,Closed without merge,2026-12-13T11:40:20.000Z,bot: likely
+#24421,Opened,2026-12-13T06:12:23.000Z,p2-edge-case
+#24421,Approved,2026-12-14T09:01:15.000Z,p2-edge-case
+#24421,Merged,2026-12-14T09:01:25.000Z,p2-edge-case
+#24421,Closed without merge,2026-12-14T09:01:26.000Z,p2-edge-case
+#24420,Opened,2026-12-13T06:07:15.000Z,bot: likely
+#24420,Review requested,2026-12-13T06:07:16.000Z,bot: likely
+#24420,Closed without merge,2026-12-13T06:07:32.000Z,bot: likely
+#24419,Opened,2026-12-13T03:28:22.000Z,bot: likely
+#24419,Closed without merge,2026-12-13T03:28:40.000Z,bot: likely
+#24418,Opened,2026-12-13T03:14:45.000Z,bot: likely
+#24418,Closed without merge,2026-12-13T03:15:03.000Z,bot: likely
+#24416,Opened,2026-12-13T00:51:48.000Z,bot: likely
+#24416,Closed without merge,2026-12-13T00:52:04.000Z,bot: likely
+#24414,Opened,2026-12-12T14:08:14.000Z,p3-minor-bug
+#24414,Approved,2026-12-15T06:12:36.000Z,p3-minor-bug
+#24414,Merged,2026-12-17T09:31:44.000Z,p3-minor-bug
+#24413,Opened,2026-12-12T12:57:32.000Z,bot: likely
+#24413,Closed without merge,2026-12-12T12:57:50.000Z,bot: likely
+#24412,Opened,2026-12-12T12:38:09.000Z,(none)
+#24412,Closed without merge,2026-12-14T07:56:53.000Z,(none)
+#24410,Opened,2026-12-12T10:21:12.000Z,bot: likely
+#24410,Closed without merge,2026-12-12T10:21:31.000Z,bot: likely
+#24409,Opened,2026-12-12T09:58:22.000Z,bot: likely
+#24409,Closed without merge,2026-12-12T09:58:42.000Z,bot: likely
+#24408,Opened,2026-12-12T09:06:46.000Z,bot: maybe
+#24408,Closed without merge,2026-12-12T16:26:56.000Z,bot: maybe
+#24407,Opened,2026-12-12T08:59:33.000Z,bot: likely
+#24407,Closed without merge,2026-12-12T08:59:58.000Z,bot: likely
+#24406,Opened,2026-12-12T08:22:58.000Z,p2-edge-case
+#24406,Approved,2026-12-14T08:50:24.000Z,p2-edge-case
+#24406,Merged,2026-12-14T08:50:51.000Z,p2-edge-case
+#24404,Opened,2026-12-12T02:35:43.000Z,bot: likely
+#24404,Closed without merge,2026-12-12T02:36:03.000Z,bot: likely
+#24403,Opened,2026-12-12T02:14:35.000Z,bot: likely
+#24403,Closed without merge,2026-12-12T02:14:52.000Z,bot: likely
+#24400,Opened,2026-12-11T20:56:40.000Z,bot: likely
+#24400,Closed without merge,2026-12-11T20:57:08.000Z,bot: likely
+#24398,Opened as draft,2026-12-11T18:59:07.000Z,bot: maybe
+#24398,Ready for review,2026-12-11T19:08:39.000Z,bot: maybe
+#24398,Closed without merge,2026-12-15T05:38:53.000Z,bot: maybe
+#24396,Opened,2026-12-11T18:22:02.000Z,bot: likely
+#24396,Closed without merge,2026-12-11T18:22:23.000Z,bot: likely
+#24394,Opened,2026-12-11T12:45:07.000Z,(none)
+#24394,Closed without merge,2026-12-11T13:27:31.000Z,(none)
+#24392,Opened,2026-12-11T09:57:56.000Z,p2-edge-case
+#24392,Merged,2026-12-11T10:10:09.000Z,p2-edge-case
+#24389,Opened,2026-12-10T15:36:39.000Z,bot: likely
+#24389,Closed without merge,2026-12-10T15:36:59.000Z,bot: likely
+#24388,Opened,2026-12-10T12:50:12.000Z,p1-chore
+#24388,Approved,2026-12-15T06:22:18.000Z,p1-chore
+#24388,Merged,2026-12-15T06:23:28.000Z,p1-chore
+#24385,Opened,2026-12-10T10:25:06.000Z,(none)
+#24385,Merged,2026-12-10T10:25:49.000Z,(none)
+#24383,Opened,2026-12-10T09:37:02.000Z,p3-minor-bug
+#24383,Approved,2026-12-10T09:41:46.000Z,p3-minor-bug
+#24383,Merged,2026-12-10T09:42:20.000Z,p3-minor-bug
+#24382,Opened,2026-12-10T09:23:18.000Z,feat: css
+#24382,Merged,2026-12-10T10:24:04.000Z,feat: css
+#24377,Opened,2026-12-09T19:07:02.000Z,bot: maybe
+#24377,Closed without merge,2026-12-15T06:29:10.000Z,bot: maybe
+#24374,Opened,2026-12-09T15:19:06.000Z,(none)
+#24374,Closed without merge,2026-12-15T06:30:16.000Z,(none)
+#24372,Opened,2026-12-09T14:48:45.000Z,p1-chore
+#24372,Approved,2026-12-15T06:31:34.000Z,p1-chore
+#24372,Merged,2026-12-15T06:31:43.000Z,p1-chore
+#24371,Opened,2026-12-09T10:23:09.000Z,bot: likely
+#24371,Closed without merge,2026-12-09T10:23:32.000Z,bot: likely
+#24367,Opened,2026-12-09T07:04:08.000Z,p2-edge-case
+#24367,Approved,2026-12-17T04:54:45.000Z,p2-edge-case
+#24367,Merged,2026-12-17T04:54:52.000Z,p2-edge-case
+#24367,Closed without merge,2026-12-17T04:54:53.000Z,p2-edge-case
+#24365,Opened as draft,2026-12-08T16:21:56.000Z,p3-minor-bug
+#24365,Ready for review,2026-12-08T18:24:50.000Z,p3-minor-bug
+#24365,Review requested,2026-12-15T08:17:08.000Z,p3-minor-bug
+#24365,Approved,2026-12-15T11:16:54.000Z,p3-minor-bug
+#24365,Merged,2026-12-15T11:17:59.000Z,p3-minor-bug
+#24363,Opened,2026-12-08T14:04:00.000Z,documentation
+#24363,Approved,2026-12-09T03:55:03.000Z,documentation
+#24363,Merged,2026-12-09T03:55:13.000Z,documentation
+#24362,Opened,2026-12-08T14:00:00.000Z,p2-nice-to-have
+#24362,Approved,2026-12-09T03:57:27.000Z,p2-nice-to-have
+#24362,Merged,2026-12-09T03:57:35.000Z,p2-nice-to-have
+#24361,Opened,2026-12-08T13:21:10.000Z,documentation
+#24361,Approved,2026-12-08T14:06:11.000Z,documentation
+#24361,Merged,2026-12-09T03:58:33.000Z,documentation
+#24361,Closed without merge,2026-12-09T03:58:34.000Z,documentation
+#24359,Opened,2026-12-08T07:56:37.000Z,(none)
+#24359,Merged,2026-12-08T07:57:38.000Z,(none)
+#24354,Opened,2026-12-08T01:44:31.000Z,bot: likely
+#24354,Closed without merge,2026-12-08T01:44:50.000Z,bot: likely
+#24351,Opened,2026-12-07T16:25:46.000Z,p2-edge-case
+#24351,Review requested,2026-12-07T16:25:46.000Z,p2-edge-case
+#24351,Approved,2026-12-08T01:31:45.000Z,p2-edge-case
+#24351,Merged,2026-12-08T01:31:52.000Z,p2-edge-case
+#24350,Opened,2026-12-07T15:19:42.000Z,bot: likely
+#24350,Closed without merge,2026-12-08T01:33:41.000Z,bot: likely
+#24349,Opened,2026-12-07T14:36:47.000Z,bot: likely
+#24349,Closed without merge,2026-12-07T14:37:09.000Z,bot: likely
+#24348,Opened,2026-12-07T14:13:21.000Z,bot: likely
+#24348,Closed without merge,2026-12-08T01:34:01.000Z,bot: likely
+#24347,Opened,2026-12-07T14:12:25.000Z,bot: likely
+#24347,Closed without merge,2026-12-08T01:33:37.000Z,bot: likely
+#24346,Opened as draft,2026-12-07T13:19:56.000Z,p3-minor-bug
+#24346,Ready for review,2026-12-08T02:32:32.000Z,p3-minor-bug
+#24346,Approved,2026-12-09T04:29:36.000Z,p3-minor-bug
+#24346,Merged,2026-12-09T04:29:44.000Z,p3-minor-bug
+#24344,Opened,2026-12-07T12:51:46.000Z,p1-chore
+#24344,Merged,2026-12-07T13:00:09.000Z,p1-chore
+#24343,Opened,2026-12-07T11:08:54.000Z,documentation
+#24343,Merged,2026-12-07T11:11:08.000Z,documentation
+#24342,Opened,2026-12-07T10:05:32.000Z,p1-chore
+#24342,Merged,2026-12-07T10:52:03.000Z,p1-chore
+#24341,Opened,2026-12-07T09:30:30.000Z,dependencies
+#24341,Approved,2026-12-07T11:25:47.000Z,dependencies
+#24341,Merged,2026-12-07T11:25:55.000Z,dependencies
+#24340,Opened,2026-12-07T09:10:29.000Z,bot: likely
+#24340,Closed without merge,2026-12-07T09:10:49.000Z,bot: likely
+#24339,Opened,2026-12-07T07:51:34.000Z,feat: css
+#24339,Merged,2026-12-07T07:59:06.000Z,feat: css
+#24338,Opened as draft,2026-12-07T07:07:50.000Z,p1-chore
+#24338,Ready for review,2026-12-07T07:12:11.000Z,p1-chore
+#24338,Review requested,2026-12-07T07:12:13.000Z,p1-chore
+#24338,Approved,2026-12-07T07:52:31.000Z,p1-chore
+#24338,Merged,2026-12-07T07:52:41.000Z,p1-chore
+#24337,Opened,2026-12-07T05:57:36.000Z,p2-nice-to-have
+#24337,Approved,2026-12-07T12:47:14.000Z,p2-nice-to-have
+#24337,Merged,2026-12-07T12:48:13.000Z,p2-nice-to-have
+#24335,Opened,2026-12-07T01:46:29.000Z,dependencies
+#24335,Approved,2026-12-07T10:58:02.000Z,dependencies
+#24335,Merged,2026-12-07T11:08:32.000Z,dependencies
+#24334,Opened,2026-12-07T01:45:33.000Z,dependencies
+#24334,Closed without merge,2026-12-07T11:12:51.000Z,dependencies
+#24333,Opened,2026-12-06T21:32:35.000Z,dependencies
+#24333,Approved,2026-12-07T11:09:28.000Z,dependencies
+#24333,Merged,2026-12-07T11:09:35.000Z,dependencies
+#24332,Opened,2026-12-06T19:20:27.000Z,bot: maybe
+#24332,Closed without merge,2026-12-17T00:51:45.000Z,bot: maybe
+#24331,Opened,2026-12-06T17:46:04.000Z,(none)
+#24331,Closed without merge,2026-12-07T06:08:03.000Z,(none)
+#24329,Opened as draft,2026-12-06T09:36:04.000Z,bot: maybe
+#24329,Ready for review,2026-12-06T14:33:32.000Z,bot: maybe
+#24329,Closed without merge,2026-12-08T03:43:41.000Z,bot: maybe
+#24327,Opened,2026-12-06T09:16:22.000Z,bot: likely
+#24327,Closed without merge,2026-12-06T09:16:42.000Z,bot: likely
+#24323,Opened,2026-12-05T14:15:52.000Z,p1-chore
+#24323,Approved,2026-12-07T06:08:40.000Z,p1-chore
+#24323,Merged,2026-12-07T06:08:48.000Z,p1-chore
+#24322,Opened,2026-12-05T13:45:40.000Z,p2-edge-case
+#24322,Approved,2026-12-09T04:42:44.000Z,p2-edge-case
+#24322,Merged,2026-12-09T05:16:28.000Z,p2-edge-case
+#24316,Opened,2026-12-04T03:42:12.000Z,bot: likely
+#24316,Closed without merge,2026-12-04T03:42:32.000Z,bot: likely
+#24312,Opened,2026-12-03T21:57:52.000Z,bot: maybe
+#24312,Closed without merge,2026-12-10T10:24:06.000Z,bot: maybe
+#24309,Opened,2026-12-03T19:42:27.000Z,p2-nice-to-have
+#24309,Approved,2026-12-07T12:59:09.000Z,p2-nice-to-have
+#24309,Merged,2026-12-08T01:11:27.000Z,p2-nice-to-have
+#24309,Closed without merge,2026-12-08T01:11:28.000Z,p2-nice-to-have

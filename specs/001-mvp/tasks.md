@@ -19,7 +19,7 @@ Legend: [x] done, [ ] to do. Each slice is one PR.
 - [x] T12 Filters: attribute values and period (FR-10)
 - [x] T13 Resource anonymisation by default, "Person 1…N" (FR-13)
 - [x] T14 XES import (FR-03), BPI Challenge demo
-- [ ] T15 GitHub demo datasets selectable on the start screen (waits for the demo-data workflow to run once)
+- [x] T15 GitHub demo datasets selectable on the start screen (vitejs/vite, 100 PRs; PR #9)
 - [x] T16 Playwright e2e in CI: demo, CSV, GitHub (mocked), "no requests to our domain" (FR-14)
 
 ## Slice 3: Jira (PR #5)

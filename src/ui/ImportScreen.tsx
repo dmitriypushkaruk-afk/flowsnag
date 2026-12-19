@@ -3,6 +3,7 @@ import { GithubError, githubLog } from '../connectors/github';
 import { looksLikeXes, parseXes } from '../core/xes';
 import { DATE_FORMATS, guessMapping, mapTable, parseCsv, type ColumnMapping, type RawTable } from '../core/csv';
 import type { EventLog } from '../core/types';
+import { GITHUB_DEMOS, loadGithubDemo } from '../demo/githubDemos';
 import { softwareTeamDemo } from '../demo/synthetic';
 import { JiraCard } from './JiraConnect';
 
@@ -75,6 +76,16 @@ export function ImportScreen({ onLoad, jiraError }: Props) {
           <button className="primary" onClick={() => onLoad({ name: 'Demo: software team board', source: 'demo', events: softwareTeamDemo() })}>
             Open demo
           </button>
+          {GITHUB_DEMOS.map((d) => (
+            <button
+              key={d.file}
+              onClick={() =>
+                loadGithubDemo(d.repo, d.file).then(onLoad, () => setCsvError(`Could not load the ${d.repo} demo.`))
+              }
+            >
+              Real data: {d.repo} PRs
+            </button>
+          ))}
         </article>
 
         <article
