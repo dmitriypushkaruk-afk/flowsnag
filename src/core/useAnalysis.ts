@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import type { analyze } from './analyze';
 import type { Filter } from './filters';
+import type { Replay } from './replay';
 import type { XrayEvent } from './types';
 
-export type AnalysisResult = Omit<ReturnType<typeof analyze>, 'cases'>;
+export type AnalysisResult = Omit<ReturnType<typeof analyze>, 'cases'> & { replay: Replay };
 
 /** Runs the analysis in a Web Worker so big logs never freeze the page. */
 export function useAnalysis(events: XrayEvent[], detail: number, variant: string | null, filter: Filter) {

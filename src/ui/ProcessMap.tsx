@@ -132,7 +132,7 @@ export const ProcessMap = forwardRef<SVGSVGElement, Props>(function ProcessMap({
         const terminal = e.from === START || e.to === END;
         return (
           <g key={`${e.from}->${e.to}`} className={hi ? 'edge hi' : 'edge'}>
-            <path d={path(e.points)} fill="none" strokeWidth={w} markerEnd={`url(#${hi ? 'arrow-hi' : 'arrow'})`} />
+            <path d={path(e.points)} data-from={e.from} data-to={e.to} fill="none" strokeWidth={w} markerEnd={`url(#${hi ? 'arrow-hi' : 'arrow'})`} />
             {mid && (
               <text x={mid.x + 8} y={mid.y} className="edge-label" dominantBaseline="middle">
                 {data.count}
@@ -191,6 +191,9 @@ export const ProcessMap = forwardRef<SVGSVGElement, Props>(function ProcessMap({
           </g>
         );
       })}
+
+      {/* Filled by the flow animation. */}
+      <g className="tokens" aria-hidden="true" />
     </svg>
   );
 });

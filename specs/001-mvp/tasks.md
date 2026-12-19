@@ -33,7 +33,7 @@ Legend: [x] done, [ ] to do. Each slice is one PR.
 - [ ] T19c Flag automation/bulk transitions as a filter (jira-api.md §4.1)
 
 ## Slice 4: launch
-- [ ] T20 Flow animation (FR-11)
+- [x] T20 Flow animation (FR-11): play, pause, speed, time slider; dots for cases waiting on an arrow (PR #8)
 - [ ] T21 Cookieless counter (Plausible/Umami, names of actions only)
 - [ ] T22 Privacy page, Impressum, Datenschutzerklärung
 - [ ] T23 Deploy to Cloudflare Pages, then own domain

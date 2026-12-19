@@ -1,6 +1,7 @@
 /// <reference lib="webworker" />
 import { analyze, buildCases } from './analyze';
 import { applyFilter, type Filter } from './filters';
+import { buildReplay } from './replay';
 import type { XrayEvent } from './types';
 
 export interface AnalyzeRequest {
@@ -24,8 +25,8 @@ self.onmessage = (msg: MessageEvent<AnalyzeRequest>) => {
       const keep = new Set(buildCases(input).filter((c) => c.variant === variant).map((c) => c.id));
       input = input.filter((e) => keep.has(e.caseId));
     }
-    const { cases: _cases, ...result } = analyze(input, detail);
-    void _cases;
+    const { cases, ...rest } = analyze(input, detail);
+    const result = { ...rest, replay: buildReplay(cases, rest.map) };
     (self as unknown as DedicatedWorkerGlobalScope).postMessage({ id, result });
   } catch (e) {
     (self as unknown as DedicatedWorkerGlobalScope).postMessage({ id, error: String(e) });
