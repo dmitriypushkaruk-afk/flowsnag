@@ -287,11 +287,24 @@ code {
   font-size: 1.6rem;
 }
 
+.period {
+  color: var(--muted);
+  margin: 0.2rem 0 0.8rem;
+  font-size: 0.9rem;
+}
+
 .kpis {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem 2rem;
-  margin: 0.4rem 0 1.2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.8rem;
+  margin: 0 0 1.2rem;
+}
+
+.kpis > div {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.7rem 0.9rem;
 }
 
 .kpis dt {
@@ -300,8 +313,16 @@ code {
 }
 
 .kpis dd {
-  margin: 0;
-  font-weight: 600;
+  margin: 0.15rem 0 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.kpis dd .hint {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 400;
 }
 
 .insights {
@@ -362,7 +383,7 @@ code {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.8rem 1.2rem;
+  gap: 0.6rem 0.9rem;
   margin-bottom: 0.5rem;
 }
 
@@ -374,7 +395,7 @@ code {
 }
 
 .map-toolbar input[type='range'] {
-  width: 160px;
+  width: 110px;
   padding: 0;
 }
 
@@ -386,15 +407,80 @@ code {
 }
 
 .map-scroll {
-  overflow: auto;
-  max-height: 75vh;
-  display: flex;
-  justify-content: center;
+  position: relative;
+}
+
+.map-frame {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
 }
 
 .map {
-  max-width: 100%;
-  height: auto;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.map:active {
+  cursor: grabbing;
+}
+
+.zoom-controls {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.zoom-controls button {
+  min-width: 2.2rem;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.85rem;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+}
+
+.map-panel:fullscreen {
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+}
+
+.map-panel:fullscreen .map-scroll,
+.map-panel:fullscreen .map-frame {
+  flex: 1;
+  height: auto !important;
+}
+
+.map-panel:fullscreen .map-scroll {
+  display: flex;
+  flex-direction: column;
+}
+
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.segmented button {
+  border: none;
+  border-radius: 0;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.85rem;
+}
+
+.segmented button.on {
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
 }
 
 .legend {

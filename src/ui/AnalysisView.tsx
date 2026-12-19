@@ -7,7 +7,7 @@ import { useAnalysis } from '../core/useAnalysis';
 import { exportPng, exportSvg } from './exportMap';
 import { FilterPanel } from './FilterPanel';
 import { FlowPlayer } from './FlowPlayer';
-import { ProcessMap, type Highlight } from './ProcessMap';
+import { ProcessMap, type Highlight, type MapMode } from './ProcessMap';
 
 interface Props {
   log: EventLog;
@@ -24,6 +24,18 @@ function downloadCsv(log: EventLog) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+/** Cases per week over the period, rounded sensibly. */
+function throughput(cases: number, period: { from: number; to: number }): string {
+  const weeks = Math.max(1, (period.to - period.from) / (7 * 86_400_000));
+  const v = cases / weeks;
+  return v >= 10 ? Math.round(v).toLocaleString('en') : v.toFixed(1);
+}
+
+const LEGEND: Record<MapMode, string> = {
+  time: 'Colour: median time in the step and on the arrow (darker is longer). Arrow width: number of cases. Label: median time.',
+  cases: 'Colour: how often a step is reached (darker is more). Arrow width and label: number of cases.',
+};
+
 const fmtDate = (ms: number) => new Date(ms).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
 export function AnalysisView({ log, onBack }: Props) {
@@ -33,6 +45,8 @@ export function AnalysisView({ log, onBack }: Props) {
   const [filter, setFilter] = useState<Filter>(NO_FILTER);
   const [showNames, setShowNames] = useState(false);
   const [flow, setFlow] = useState(false);
+  const [mode, setMode] = useState<MapMode>('time');
+  const panelRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<SVGSVGElement>(null);
 
   const hasResources = useMemo(() => log.events.some((e) => e.resource), [log.events]);
@@ -71,6 +85,7 @@ export function AnalysisView({ log, onBack }: Props) {
     subtitle: `${a.caseCount.toLocaleString('en')} cases · ${fmtDate(a.period.from)} – ${fmtDate(a.period.to)} · median cycle ${formatDuration(a.cycle.medianMs)}${
       isActive(filter) ? ' · filtered' : ''
     }`,
+    legend: LEGEND[mode],
   });
   const pick = (i: Insight) => setHighlight(i.target.node || i.target.edge ? i.target : null);
   const maxBin = Math.max(1, ...a.cycleHistogram.map((b) => b.count));
@@ -94,6 +109,9 @@ export function AnalysisView({ log, onBack }: Props) {
             </button>
           </p>
         )}
+        <p className="period">
+          {fmtDate(a.period.from)} – {fmtDate(a.period.to)} · {a.eventCount.toLocaleString('en')} events · {a.activityCount} steps
+        </p>
         <dl className="kpis">
           <div>
             <dt>Cases</dt>
@@ -103,19 +121,31 @@ export function AnalysisView({ log, onBack }: Props) {
             </dd>
           </div>
           <div>
-            <dt>Events</dt>
-            <dd>{a.eventCount.toLocaleString('en')}</dd>
-          </div>
-          <div>
-            <dt>Period</dt>
+            <dt>Cycle time</dt>
             <dd>
-              {fmtDate(a.period.from)} – {fmtDate(a.period.to)}
+              {formatDuration(a.cycle.medianMs)}
+              <span className="hint"> median · P90 {formatDuration(a.cycle.p90Ms)}</span>
             </dd>
           </div>
           <div>
-            <dt>Cycle time</dt>
+            <dt>Throughput</dt>
             <dd>
-              median {formatDuration(a.cycle.medianMs)} · P90 {formatDuration(a.cycle.p90Ms)}
+              {throughput(a.caseCount, a.period)}
+              <span className="hint"> cases / week</span>
+            </dd>
+          </div>
+          <div>
+            <dt>Rework</dt>
+            <dd>
+              {formatPercent(a.reworkCaseShare)}
+              <span className="hint"> of cases go back</span>
+            </dd>
+          </div>
+          <div>
+            <dt>Main path</dt>
+            <dd>
+              {formatPercent(a.variants[0]?.share ?? 0)}
+              <span className="hint"> of cases take it</span>
             </dd>
           </div>
         </dl>
@@ -137,8 +167,15 @@ export function AnalysisView({ log, onBack }: Props) {
       </section>
 
       <section className="workspace">
-        <div className="map-panel">
+        <div className="map-panel" ref={panelRef}>
           <div className="map-toolbar">
+            <div className="segmented" role="radiogroup" aria-label="Show on the map">
+              {(['time', 'cases'] as const).map((m) => (
+                <button key={m} role="radio" aria-checked={mode === m} className={mode === m ? 'on' : undefined} onClick={() => setMode(m)}>
+                  {m === 'time' ? 'Time' : 'Cases'}
+                </button>
+              ))}
+            </div>
             <label>
               Detail <strong>{Math.round(detail * 100)}%</strong>
               <input
@@ -165,6 +202,12 @@ export function AnalysisView({ log, onBack }: Props) {
             <button className={flow ? 'on' : undefined} aria-pressed={flow} onClick={() => setFlow(!flow)}>
               Play flow
             </button>
+            <button
+              aria-label="Full screen"
+              onClick={() => (document.fullscreenElement ? void document.exitFullscreen() : void panelRef.current?.requestFullscreen())}
+            >
+              ⛶
+            </button>
             <button onClick={() => mapRef.current && exportSvg(mapRef.current, exportInfo())}>SVG</button>
             <button onClick={() => mapRef.current && void exportPng(mapRef.current, exportInfo())}>PNG</button>
           </div>
@@ -175,11 +218,10 @@ export function AnalysisView({ log, onBack }: Props) {
             </p>
           )}
           <div className="map-scroll">
-            <ProcessMap ref={mapRef} map={a.map} highlight={highlight} onSelectNode={(id) => setHighlight({ node: id })} />
+            <ProcessMap ref={mapRef} map={a.map} mode={mode} highlight={highlight} onSelectNode={(id) => setHighlight({ node: id })} />
           </div>
           <p className="legend">
-            Box colour: median time spent in the step (darker is longer). Arrow width: how many cases took that path.
-            Label: number of cases · median time.{flow && ' Dots: cases waiting for their next step.'}
+            {LEGEND[mode]} Drag to move, scroll to zoom, double-click to fit.{flow && ' Dots: cases waiting for their next step.'}
           </p>
         </div>
 
