@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { exchangeCode, type Callback } from './connectors/jiraOAuth';
 import type { EventLog } from './core/types';
 import { AnalysisView } from './ui/AnalysisView';
+import { Feedback } from './ui/Feedback';
 import { ImportScreen } from './ui/ImportScreen';
 import { JiraPicker } from './ui/JiraConnect';
 
@@ -49,7 +50,7 @@ export function App({ jiraCallback }: { jiraCallback: Callback }) {
       {screen}
       <footer className="footer">
         FlowSnag is open source · <a href="https://github.com/dmitriypushkaruk-afk/flowsnag">GitHub</a> ·{' '}
-        <a href="/privacy.html">Privacy</a> · <a href="/imprint.html">Legal notice</a>
+        <Feedback context={log ? 'analysis' : 'start'} /> · <a href="/privacy.html">Privacy</a> · <a href="/imprint.html">Legal notice</a>
       </footer>
     </>
   );

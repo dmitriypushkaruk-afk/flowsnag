@@ -37,4 +37,5 @@ Legend: [x] done, [ ] to do. Each slice is one PR.
 - [x] T21 Cookieless counter: Cloudflare Web Analytics, automatic setup (ADR 0003; owner switches it on in the dashboard)
 - [x] T22 Privacy page, Impressum, Datenschutzerklärung (static /privacy, /imprint; footer links; PR #10)
 - [ ] T22a Jira for everyone: Atlassian console → Distribution → Sharing, privacy URL https://flowsnag.app/privacy (owner action, after T22)
+- [x] T22b Feedback form: footer dialog, /api/feedback mails the note (ADR 0004); mailto fallback until the owner sets up Email Sending
 - [ ] T23 Deploy to Cloudflare Pages, then own domain
