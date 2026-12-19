@@ -32,6 +32,11 @@ Legend: [x] done, [ ] to do. Each slice is one PR.
 - [ ] T19b Spike on a real Jira Cloud site: bulk changelog scope, points per 1,000 issues (jira-api.md §7) (first finding: bulkfetch sends `created` as epoch ms, fixed in this PR)
 - [ ] T19c Flag automation/bulk transitions as a filter (jira-api.md §4.1)
 
+## Demo gallery (PR #13)
+- [x] T24 Example gallery on the start screen: software team, support desk, invoice approval (synthetic, seeded, working hours) + vitejs/vite (real)
+- [x] T25 Sample-data banner with Download CSV and "Load your own data"; `?demo=<id>` deep links
+- [ ] T26 Online order and Hiring examples (after counter stats)
+
 ## Slice 4: launch
 - [x] T20 Flow animation (FR-11): play, pause, speed, time slider; dots for cases waiting on an arrow (PR #8)
 - [x] T21 Cookieless counter: Cloudflare Web Analytics, automatic setup (ADR 0003; owner switches it on in the dashboard)

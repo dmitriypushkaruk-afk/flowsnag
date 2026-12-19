@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { exchangeCode, type Callback } from './connectors/jiraOAuth';
 import type { EventLog } from './core/types';
+import { findDemo } from './demo/gallery';
 import { AnalysisView } from './ui/AnalysisView';
 import { Feedback } from './ui/Feedback';
 import { ImportScreen } from './ui/ImportScreen';
@@ -19,6 +20,20 @@ export function App({ jiraCallback }: { jiraCallback: Callback }) {
       .catch((e: Error) => setJiraError(e.message))
       .finally(() => setJiraBusy(false));
   }, [jiraCallback]);
+
+  // Deep link: ?demo=<id> opens a gallery example directly.
+  useEffect(() => {
+    const demo = findDemo(new URLSearchParams(location.search).get('demo'));
+    if (demo) demo.load().then(setLog, () => undefined);
+  }, []);
+
+  // Keep the address shareable: an open example shows as ?demo=<id>.
+  useEffect(() => {
+    const url = new URL(location.href);
+    if (log?.demo) url.searchParams.set('demo', log.demo);
+    else url.searchParams.delete('demo');
+    if (url.href !== location.href) history.replaceState(null, '', url);
+  }, [log]);
 
   const reset = () => {
     setLog(null);

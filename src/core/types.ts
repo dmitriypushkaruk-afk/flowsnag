@@ -13,6 +13,8 @@ export interface EventLog {
   name: string;
   source: 'csv' | 'xes' | 'github' | 'jira' | 'demo';
   events: XrayEvent[];
+  /** Id of the gallery example this log comes from, if any. */
+  demo?: string;
 }
 
 export interface Case {

@@ -3,8 +3,7 @@ import { GithubError, githubLog } from '../connectors/github';
 import { looksLikeXes, parseXes } from '../core/xes';
 import { DATE_FORMATS, guessMapping, mapTable, parseCsv, type ColumnMapping, type RawTable } from '../core/csv';
 import type { EventLog } from '../core/types';
-import { GITHUB_DEMOS, loadGithubDemo } from '../demo/githubDemos';
-import { softwareTeamDemo } from '../demo/synthetic';
+import { DEMOS } from '../demo/gallery';
 import { JiraCard } from './JiraConnect';
 
 interface Props {
@@ -16,6 +15,7 @@ export function ImportScreen({ onLoad, jiraError }: Props) {
   const [table, setTable] = useState<{ name: string; table: RawTable } | null>(null);
   const [dragging, setDragging] = useState(false);
   const [csvError, setCsvError] = useState<string | null>(null);
+  const [galleryError, setGalleryError] = useState<string | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
 
   const readText = (name: string, text: string) => {
@@ -64,30 +64,34 @@ export function ImportScreen({ onLoad, jiraError }: Props) {
       <section className="hero">
         <h1>See how your process really flows</h1>
         <p className="lead">
-          Connect Jira or GitHub, drop an event log, or open a demo. FlowSnag draws the real process map, shows where
+          Open an example, connect Jira or GitHub, or drop an event log. FlowSnag draws the real process map, shows where
           work waits and where it goes back. <strong>Your data never leaves this browser.</strong>
         </p>
       </section>
 
-      <section className="cards">
-        <article className="card">
-          <h2>Try a demo</h2>
-          <p>A software team’s board: 400 issues over six months. Synthetic data, made to look real.</p>
-          <button className="primary" onClick={() => onLoad({ name: 'Demo: software team board', source: 'demo', events: softwareTeamDemo() })}>
-            Open demo
-          </button>
-          {GITHUB_DEMOS.map((d) => (
+      <section className="gallery" aria-label="Examples">
+        <h2>Explore an example</h2>
+        <div className="gallery-row">
+          {DEMOS.map((d) => (
             <button
-              key={d.file}
-              onClick={() =>
-                loadGithubDemo(d.repo, d.file).then(onLoad, () => setCsvError(`Could not load the ${d.repo} demo.`))
-              }
+              key={d.id}
+              className="example"
+              onClick={() => d.load().then(onLoad, () => setGalleryError(`Could not load the “${d.title}” example.`))}
             >
-              Real data: {d.repo} PRs
+              <span className={`tag tag-${d.kind}`}>{d.kind === 'real' ? 'Real data' : 'Sample data'}</span>
+              <strong>{d.title}</strong>
+              <span className="blurb">{d.blurb}</span>
             </button>
           ))}
-        </article>
+        </div>
+        {galleryError && (
+          <p className="error" role="alert">
+            {galleryError}
+          </p>
+        )}
+      </section>
 
+      <section className="cards">
         <article
           className={dragging ? 'card drop dragging' : 'card drop'}
           onDragOver={(e) => {

@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
+import { toXrayCsv } from '../core/csv';
 import { anonymizeResources, isActive, NO_FILTER, summarizeAttributes, type Filter } from '../core/filters';
 import { formatDuration, formatPercent } from '../core/stats';
 import type { EventLog, Insight } from '../core/types';
@@ -11,6 +12,16 @@ import { ProcessMap, type Highlight } from './ProcessMap';
 interface Props {
   log: EventLog;
   onBack: () => void;
+}
+
+/** The example's events as an xray-log CSV, so visitors see the format their own data needs. */
+function downloadCsv(log: EventLog) {
+  const url = URL.createObjectURL(new Blob([toXrayCsv(log.events)], { type: 'text/csv' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `flowsnag-example-${log.demo}.csv`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 const fmtDate = (ms: number) => new Date(ms).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -71,6 +82,18 @@ export function AnalysisView({ log, onBack }: Props) {
           ← New analysis
         </button>
         <h1>{log.name}</h1>
+        {log.demo && (
+          <p className="sample-banner">
+            <span className={`tag tag-${log.source === 'demo' ? 'sample' : 'real'}`}>{log.source === 'demo' ? 'Sample data' : 'Real data'}</span>
+            <span>{log.source === 'demo' ? 'Made up in code, shaped like a real process.' : 'Recorded from a public source.'}</span>
+            <button className="link" onClick={() => downloadCsv(log)}>
+              Download CSV
+            </button>
+            <button className="link" onClick={onBack}>
+              Load your own data →
+            </button>
+          </p>
+        )}
         <dl className="kpis">
           <div>
             <dt>Cases</dt>

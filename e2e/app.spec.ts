@@ -15,7 +15,7 @@ function watchRequests(page: Page) {
 test('demo shows three findings and a map, with no outside requests', async ({ page }) => {
   const outside = watchRequests(page);
   await page.goto('/');
-  await page.getByRole('button', { name: 'Open demo' }).click();
+  await page.getByRole('button', { name: /Software team board/ }).click();
   await expect(page.locator('.insight')).toHaveCount(3);
   await expect(page.locator('.insight').first()).toContainText('Code Review');
   expect(await page.locator('.map .node').count()).toBeGreaterThanOrEqual(4);
@@ -24,7 +24,7 @@ test('demo shows three findings and a map, with no outside requests', async ({ p
 
 test('filters narrow the cases', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Open demo' }).click();
+  await page.getByRole('button', { name: /Software team board/ }).click();
   const cases = page.locator('.kpis dd').first();
   await expect(cases).toHaveText('400');
   await page.locator('.filters summary', { hasText: 'type' }).click();
@@ -36,7 +36,7 @@ test('filters narrow the cases', async ({ page }) => {
 
 test('exports the map as SVG and PNG', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Open demo' }).click();
+  await page.getByRole('button', { name: /Software team board/ }).click();
   await expect(page.locator('.map .node').first()).toBeVisible();
 
   const [svg] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'SVG' }).click()]);
@@ -153,7 +153,7 @@ test('after hitting the rate limit, a token can be added and works', async ({ pa
 
 test('plays the flow animation and keeps dots out of the export', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Open demo' }).click();
+  await page.getByRole('button', { name: /Software team board/ }).click();
   await expect(page.locator('.map .node').first()).toBeVisible();
   await page.getByRole('button', { name: 'Play flow' }).click();
   const player = page.getByRole('group', { name: 'Flow animation' });
@@ -179,7 +179,7 @@ test('ready-made GitHub demo opens from our own site, without calling GitHub', a
   const github: string[] = [];
   page.on('request', (r) => r.url().includes('api.github.com') && github.push(r.url()));
   await page.goto('/');
-  await page.getByRole('button', { name: 'Real data: vitejs/vite PRs' }).click();
+  await page.getByRole('button', { name: /vitejs\/vite pull requests/ }).click();
   await expect(page.getByRole('heading', { name: 'Demo: vitejs/vite pull requests' })).toBeVisible();
   expect(await page.locator('.map .node').count()).toBeGreaterThanOrEqual(3);
   expect(github).toEqual([]);
@@ -220,4 +220,28 @@ test('feedback form sends a note, or offers email when not set up', async ({ pag
   await page.reload();
   await page.getByRole('button', { name: 'Feedback' }).click();
   await expect(page.getByRole('dialog', { name: 'Feedback' }).getByRole('link', { name: 'info@flowsnag.app' })).toBeVisible();
+});
+
+test('example gallery: open an example, download its CSV, share it as a link', async ({ page }) => {
+  const outside = watchRequests(page);
+  await page.goto('/');
+  await expect(page.locator('button.example')).toHaveCount(4);
+  await page.getByRole('button', { name: /Customer support desk/ }).click();
+  await expect(page.getByRole('heading', { name: 'Demo: customer support desk' })).toBeVisible();
+  await expect(page).toHaveURL(/\?demo=support$/);
+  await expect(page.locator('.sample-banner')).toContainText('Sample data');
+
+  const [csv] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download CSV' }).click()]);
+  expect(csv.suggestedFilename()).toBe('flowsnag-example-support.csv');
+  const text = await (await csv.createReadStream()).toArray().then((c) => Buffer.concat(c).toString());
+  expect(text.split(/\r?\n/)[0]).toBe('case_id,activity,timestamp,resource,category,priority,channel');
+  expect(text).toContain('TICKET-DEMO-0001,New,');
+
+  await page.getByRole('button', { name: 'Load your own data →' }).click();
+  await expect(page).not.toHaveURL(/demo=/);
+
+  await page.goto('/?demo=invoices');
+  await expect(page.getByRole('heading', { name: 'Demo: invoice approval' })).toBeVisible();
+  await expect(page.locator('.insight').first()).toContainText('Approval L1');
+  expect(outside).toEqual([]);
 });

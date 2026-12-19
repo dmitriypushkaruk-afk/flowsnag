@@ -1,32 +1,14 @@
 import type { XrayEvent } from '../core/types';
+import { HOUR, rng, waiter } from './random';
 
 /**
  * Synthetic, clearly labelled demo: a software team's board, 400 issues over ~6 months.
  * Built in code with a fixed seed so the demo is identical for every visitor and every test run.
  */
 
-function rng(seed: number) {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-const HOUR = 3_600_000;
-
 export function softwareTeamDemo(caseCount = 400, seed = 42): XrayEvent[] {
   const r = rng(seed);
-  /** Log-normal-ish duration around a median, in hours. */
-  const wait = (medianH: number, spread = 0.9) => {
-    const u = Math.max(1e-9, r());
-    const v = r();
-    const z = Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
-    return Math.exp(Math.log(medianH) + spread * z) * HOUR;
-  };
+  const wait = waiter(r);
   const types = ['Story', 'Bug', 'Task'];
   const priorities = ['High', 'Medium', 'Low'];
   const start0 = Date.UTC(2026, 4, 1, 8);
