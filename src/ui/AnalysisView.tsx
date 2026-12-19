@@ -5,6 +5,7 @@ import type { EventLog, Insight } from '../core/types';
 import { useAnalysis } from '../core/useAnalysis';
 import { exportPng, exportSvg } from './exportMap';
 import { FilterPanel } from './FilterPanel';
+import { FlowPlayer } from './FlowPlayer';
 import { ProcessMap, type Highlight } from './ProcessMap';
 
 interface Props {
@@ -20,6 +21,7 @@ export function AnalysisView({ log, onBack }: Props) {
   const [highlight, setHighlight] = useState<Highlight | null>(null);
   const [filter, setFilter] = useState<Filter>(NO_FILTER);
   const [showNames, setShowNames] = useState(false);
+  const [flow, setFlow] = useState(false);
   const mapRef = useRef<SVGSVGElement>(null);
 
   const hasResources = useMemo(() => log.events.some((e) => e.resource), [log.events]);
@@ -137,9 +139,13 @@ export function AnalysisView({ log, onBack }: Props) {
               </button>
             )}
             <span className="spacer" />
+            <button className={flow ? 'on' : undefined} aria-pressed={flow} onClick={() => setFlow(!flow)}>
+              Play flow
+            </button>
             <button onClick={() => mapRef.current && exportSvg(mapRef.current, exportInfo())}>SVG</button>
             <button onClick={() => mapRef.current && void exportPng(mapRef.current, exportInfo())}>PNG</button>
           </div>
+          {flow && <FlowPlayer svgRef={mapRef} replay={a.replay} onClose={() => setFlow(false)} />}
           {empty && (
             <p className="error" role="status">
               No cases match these filters. The map still shows the previous result.
@@ -150,7 +156,7 @@ export function AnalysisView({ log, onBack }: Props) {
           </div>
           <p className="legend">
             Box colour: median time spent in the step (darker is longer). Arrow width: how many cases took that path.
-            Label: number of cases · median time.
+            Label: number of cases · median time.{flow && ' Dots: cases waiting for their next step.'}
           </p>
         </div>
 

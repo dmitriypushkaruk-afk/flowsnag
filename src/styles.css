@@ -674,3 +674,45 @@ code {
 .jira .error {
   margin-bottom: 1rem;
 }
+
+/* Flow animation (FR-11) */
+.map-toolbar > button.on {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.flow-player {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin-bottom: 0.5rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.flow-player input[type='range'] {
+  flex: 1 1 200px;
+  padding: 0;
+}
+
+.flow-player label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.flow-time {
+  min-width: 9.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.map .tokens circle {
+  fill: var(--accent);
+  stroke: var(--surface);
+  stroke-width: 1.5;
+  pointer-events: none;
+}

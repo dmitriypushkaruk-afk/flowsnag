@@ -36,6 +36,7 @@ export interface ExportInfo {
 export function buildExportSvg(svg: SVGSVGElement, info: ExportInfo): { markup: string; width: number; height: number } {
   const clone = svg.cloneNode(true) as SVGSVGElement;
   inlineStyles(svg, clone);
+  clone.querySelector('.tokens')?.remove();
   const vb = svg.viewBox.baseVal;
   const pad = 24;
   const width = Math.max(vb.width + pad * 2, 520);

@@ -150,3 +150,26 @@ test('after hitting the rate limit, a token can be added and works', async ({ pa
   await page.getByRole('button', { name: 'Analyze' }).click();
   await expect(page.getByRole('heading', { name: 'GitHub: big/repo pull requests' })).toBeVisible();
 });
+
+test('plays the flow animation and keeps dots out of the export', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Open demo' }).click();
+  await expect(page.locator('.map .node').first()).toBeVisible();
+  await page.getByRole('button', { name: 'Play flow' }).click();
+  const player = page.getByRole('group', { name: 'Flow animation' });
+  await expect(player).toBeVisible();
+  // Scrub to the middle of the period: cases are on their way.
+  await player.getByRole('slider', { name: 'Time' }).fill(String(await player.getByRole('slider', { name: 'Time' }).evaluate((el) => {
+    const r = el as HTMLInputElement;
+    return (Number(r.min) + Number(r.max)) / 2;
+  })));
+  await expect(player.getByRole('button', { name: 'Play' })).toBeVisible();
+  await expect.poll(() => page.locator('.map .tokens circle:visible').count()).toBeGreaterThan(5);
+
+  const [svg] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'SVG' }).click()]);
+  const text = await (await svg.createReadStream()).toArray().then((c) => Buffer.concat(c).toString());
+  expect(text).not.toContain('<circle r="4.5"');
+
+  await player.getByRole('button', { name: 'Close flow animation' }).click();
+  await expect(page.locator('.map .tokens circle')).toHaveCount(0);
+});
