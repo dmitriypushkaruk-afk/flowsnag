@@ -35,5 +35,6 @@ Legend: [x] done, [ ] to do. Each slice is one PR.
 ## Slice 4: launch
 - [x] T20 Flow animation (FR-11): play, pause, speed, time slider; dots for cases waiting on an arrow (PR #8)
 - [ ] T21 Cookieless counter (Plausible/Umami, names of actions only)
-- [ ] T22 Privacy page, Impressum, Datenschutzerklärung
+- [x] T22 Privacy page, Impressum, Datenschutzerklärung (static /privacy, /imprint; footer links; PR #10)
+- [ ] T22a Jira for everyone: Atlassian console → Distribution → Sharing, privacy URL https://flowsnag.app/privacy (owner action, after T22)
 - [ ] T23 Deploy to Cloudflare Pages, then own domain

@@ -185,3 +185,16 @@ test('ready-made GitHub demo opens from our own site, without calling GitHub', a
   expect(github).toEqual([]);
   expect(outside).toEqual([]);
 });
+
+test('legal pages are linked from the footer and complete', async ({ page }) => {
+  const outside = watchRequests(page);
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Privacy' }).click();
+  await expect(page.getByRole('heading', { name: 'Privacy policy' })).toBeVisible();
+  // Placeholders like {{NAME}} must be filled in before release.
+  expect(await page.content()).not.toContain('{{');
+  await page.getByRole('link', { name: 'Legal notice (Impressum)' }).click();
+  await expect(page.getByRole('heading', { name: 'Legal notice' })).toBeVisible();
+  expect(await page.content()).not.toContain('{{');
+  expect(outside).toEqual([]);
+});
