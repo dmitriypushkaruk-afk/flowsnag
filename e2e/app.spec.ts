@@ -173,3 +173,15 @@ test('plays the flow animation and keeps dots out of the export', async ({ page 
   await player.getByRole('button', { name: 'Close flow animation' }).click();
   await expect(page.locator('.map .tokens circle')).toHaveCount(0);
 });
+
+test('ready-made GitHub demo opens from our own site, without calling GitHub', async ({ page }) => {
+  const outside = watchRequests(page);
+  const github: string[] = [];
+  page.on('request', (r) => r.url().includes('api.github.com') && github.push(r.url()));
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Real data: vitejs/vite PRs' }).click();
+  await expect(page.getByRole('heading', { name: 'Demo: vitejs/vite pull requests' })).toBeVisible();
+  expect(await page.locator('.map .node').count()).toBeGreaterThanOrEqual(3);
+  expect(github).toEqual([]);
+  expect(outside).toEqual([]);
+});

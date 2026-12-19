@@ -217,7 +217,7 @@ code {
   gap: 0.6rem;
 }
 
-.card > button.primary {
+.card > button {
   align-self: flex-start;
 }
 
