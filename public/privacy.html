@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/legal.css" />
+    <title>Privacy policy · FlowSnag</title>
+  </head>
+  <body>
+    <header><a href="/">FlowSnag</a></header>
+    <main>
+      <h1>Privacy policy</h1>
+      <p class="updated">Datenschutzerklärung · last updated 19 December 2026</p>
+
+      <div class="summary">
+        <p><strong>In short:</strong> the data you analyse never leaves your browser. FlowSnag has no accounts, no database, no cookies, no analytics and no tracking. Like every website, the site is delivered by a hosting provider that sees your IP address for a moment.</p>
+      </div>
+
+      <h2>1. Who is responsible</h2>
+      <p>
+        Controller under the GDPR:<br />
+        Dmytro Pushkaruk<br />
+        Email: <a href="mailto:info@flowsnag.app">info@flowsnag.app</a>
+      </p>
+      <p>FlowSnag is a private, non-commercial project. There is no data protection officer, as none is required.</p>
+
+      <h2>2. Visiting the website (hosting)</h2>
+      <p>
+        The site is hosted on Cloudflare Workers by Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA. When you open a page, your browser sends
+        technical data that every web request contains: IP address, date and time, the address requested, browser type and referring page. Cloudflare needs it
+        to deliver the site and to protect it against attacks.
+      </p>
+      <p>
+        Legal basis: Art. 6(1)(f) GDPR, our legitimate interest in a secure and working website. Cloudflare acts as our processor under its
+        <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">Data Processing Addendum</a>. Cloudflare is certified under the EU-U.S. Data Privacy
+        Framework, which the European Commission recognises as an adequate level of protection (Art. 45 GDPR). We have turned off request logging for our site,
+        so we do not receive or keep access logs. Cloudflare's own handling is described in its <a href="https://www.cloudflare.com/privacypolicy/">privacy policy</a>.
+      </p>
+
+      <h2>3. The data you analyse</h2>
+      <p>
+        Files you open (CSV, XES), data you paste and everything FlowSnag reads from Jira or GitHub are processed only inside your browser. They are not uploaded to us
+        or to anyone else, and they are gone when you close the tab. Exports (SVG, PNG) are created in your browser and saved to your device. Names of people in your
+        data are replaced by "Person 1…N" by default.
+      </p>
+
+      <h2>4. GitHub</h2>
+      <p>
+        If you analyse a GitHub repository, your browser sends requests directly to the GitHub API (api.github.com), run by GitHub, Inc., 88 Colin P Kelly Jr St,
+        San Francisco, CA 94107, USA. GitHub receives your IP address and the requests, and processes them as its own controller under its
+        <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>. An optional access token you enter is
+        kept only in the page's memory and sent only to GitHub. The ready-made demo is served from our own site and does not contact GitHub.
+      </p>
+
+      <h2>5. Jira (Atlassian)</h2>
+      <p>
+        If you click "Connect Jira", you sign in on Atlassian's own page. Atlassian sends your browser back to FlowSnag with a one-time code. Your browser passes this
+        code to a small function on our site (/api/jira/token), which adds the FlowSnag app secret, exchanges the code with Atlassian for an access token and hands
+        the token back to your browser. This function stores nothing and logs nothing. After that your browser talks directly to Atlassian's API
+        (api.atlassian.com). The access token is kept only in the page's memory and expires after about an hour. FlowSnag asks only for read access to your Jira
+        work items.
+      </p>
+      <p>
+        Atlassian Pty Ltd and its affiliates process your sign-in and requests as their own controller, see the
+        <a href="https://www.atlassian.com/legal/privacy-policy">Atlassian privacy policy</a>. Legal basis for our part: Art. 6(1)(b) GDPR, because you ask us to
+        connect to Jira, and Art. 6(1)(f) GDPR.
+      </p>
+
+      <h2>6. Cookies and browser storage</h2>
+      <p>
+        FlowSnag sets no cookies. During the Jira sign-in it keeps one random value in your browser's session storage to check that the answer from Atlassian
+        belongs to your request; it is deleted as soon as the sign-in finishes. This is strictly necessary for the service you ask for
+        (§ 25(2) no. 2 TDDDG), so no consent is needed.
+      </p>
+
+      <h2>7. Your rights</h2>
+      <p>
+        You have the right to access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and
+        to object to processing based on legitimate interests (Art. 21). As we store no personal data ourselves, most requests can be answered quickly; write to
+        the email above. You also have the right to lodge a complaint with a data protection supervisory authority (Art. 77 GDPR), for example in the place where
+        you live.
+      </p>
+      <p>There is no automated decision-making or profiling. You are not obliged to provide any data; without a connection to Jira or GitHub you can still use files and the demos.</p>
+
+      <h2>8. Changes</h2>
+      <p>If FlowSnag changes how it handles data, this page will be updated first. The source code is public on <a href="https://github.com/dmitriypushkaruk-afk/flowsnag">GitHub</a>, so every change can be checked.</p>
+
+      <p><a href="/imprint.html">Legal notice (Impressum)</a></p>
+    </main>
+    <footer><a href="/">Back to FlowSnag</a></footer>
+  </body>
+</html>

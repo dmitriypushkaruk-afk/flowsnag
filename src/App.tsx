@@ -48,7 +48,8 @@ export function App({ jiraCallback }: { jiraCallback: Callback }) {
       </nav>
       {screen}
       <footer className="footer">
-        FlowSnag is open source · <a href="https://github.com/dmitriypushkaruk-afk/flowsnag">GitHub</a>
+        FlowSnag is open source · <a href="https://github.com/dmitriypushkaruk-afk/flowsnag">GitHub</a> ·{' '}
+        <a href="/privacy.html">Privacy</a> · <a href="/imprint.html">Legal notice</a>
       </footer>
     </>
   );
