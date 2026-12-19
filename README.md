@@ -66,6 +66,10 @@ Cloudflare dashboard → Workers & Pages → Create → Import a repository → 
 
 Until this is done the "Connect Jira" button is disabled and points to the CLI.
 
+## Visit counter (once, by the site owner)
+
+Cookieless Cloudflare Web Analytics (ADR 0003): Cloudflare dashboard → **Web Analytics** → **Add a site** → pick **flowsnag.app** → Done. Automatic setup injects the beacon; the CSP in `public/_headers` already allows it. Numbers appear under Web Analytics after a few minutes.
+
 ## License
 
 MIT
