@@ -245,3 +245,26 @@ test('example gallery: open an example, download its CSV, share it as a link', a
   await expect(page.locator('.insight').first()).toContainText('Approval L1');
   expect(outside).toEqual([]);
 });
+
+test('map: time and cases views, zoom, fit, and the export always shows the whole map', async ({ page }) => {
+  await page.goto('/?demo=software-team');
+  const map = page.locator('svg.map');
+  await expect(map.locator('.node').first()).toBeVisible();
+  await expect(map.locator('.node', { hasText: 'Code Review' })).toContainText('median');
+  await page.getByRole('radio', { name: 'Cases' }).click();
+  await expect(map.locator('.node', { hasText: 'Code Review' })).toContainText('cases');
+
+  const fit = await map.getAttribute('viewBox');
+  await page.getByRole('button', { name: 'Zoom in' }).click();
+  expect(await map.getAttribute('viewBox')).not.toBe(fit);
+  await page.getByRole('button', { name: 'Fit to screen' }).click();
+  expect(await map.getAttribute('viewBox')).toBe(fit);
+
+  await page.getByRole('button', { name: 'Zoom in' }).click();
+  const [svg] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'SVG' }).click()]);
+  const text = await (await svg.createReadStream()).toArray().then((c) => Buffer.concat(c).toString());
+  const w = await map.getAttribute('data-width');
+  const h = await map.getAttribute('data-height');
+  expect(text).toContain(`viewBox="0 0 ${w} ${h}"`);
+  expect(text).toContain('Arrow width and label: number of cases');
+});

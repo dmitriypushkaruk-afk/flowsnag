@@ -31,13 +31,17 @@ function inlineStyles(source: Element, target: Element) {
 export interface ExportInfo {
   title: string;
   subtitle: string;
+  /** Legend text after the colour scale. */
+  legend?: string;
 }
 
 export function buildExportSvg(svg: SVGSVGElement, info: ExportInfo): { markup: string; width: number; height: number } {
   const clone = svg.cloneNode(true) as SVGSVGElement;
   inlineStyles(svg, clone);
   clone.querySelector('.tokens')?.remove();
-  const vb = svg.viewBox.baseVal;
+  // The live map may be zoomed; the file always shows the whole map.
+  const vb = { width: Number(svg.dataset.width) || svg.viewBox.baseVal.width, height: Number(svg.dataset.height) || svg.viewBox.baseVal.height };
+  clone.setAttribute('viewBox', `0 0 ${vb.width} ${vb.height}`);
   const pad = 24;
   const width = Math.max(vb.width + pad * 2, 520);
   const headerH = 56;
@@ -71,7 +75,7 @@ export function buildExportSvg(svg: SVGSVGElement, info: ExportInfo): { markup: 
 ${new XMLSerializer().serializeToString(clone)}
 <defs><linearGradient id="heat-legend"><stop offset="0" stop-color="${cold}"/><stop offset="1" stop-color="${hot}"/></linearGradient></defs>
 <rect x="${pad}" y="${legendY - 10}" width="60" height="12" rx="3" fill="url(#heat-legend)"/>
-<text x="${pad + 68}" y="${legendY}" font-size="11" fill="${muted}">median time in step (short → long) · arrow width = number of cases · label = cases · median time</text>
+<text x="${pad + 68}" y="${legendY}" font-size="11" fill="${muted}">${esc(info.legend ?? 'median time in step (short → long) · arrow width = number of cases')}</text>
 <text x="${pad}" y="${legendY + 22}" font-size="11" fill="${muted}">Made with FlowSnag · flowsnag.app</text>
 </svg>`;
   return { markup, width, height };
